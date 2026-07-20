@@ -1,0 +1,385 @@
+:root{
+  --bg:#0b0c10;
+  --text:#e8eaf0;
+  --muted:#a8adbd;
+  --border:#2a2f3c;
+  --primary:#4f7cff;
+  --danger:#ff4f6d;
+  --pdf:#26c281;
+
+  --orange:#f07c1a;
+  --paper:#fff;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* --------- TOPBAR / LAYOUT --------- */
+.topbar{
+  padding: 18px 18px 10px;
+  border-bottom: 1px solid var(--border);
+  background: #0e1016;
+}
+
+.topbar-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+  display:flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.inputs{ flex: 1 1 720px; }
+.inputs h1{ margin: 0 0 6px; font-size: 22px; }
+.inputs p{ margin: 0 0 14px; color: var(--muted); }
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field label{
+  display:block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.field input{
+  width:100%;
+  padding: 10px 10px;
+  border-radius: 10px;
+  border:1px solid var(--border);
+  background:#0f1117;
+  color:var(--text);
+  outline:none;
+}
+
+.field input:focus{
+  border-color: rgba(79,124,255,.8);
+  box-shadow: 0 0 0 3px rgba(79,124,255,.18);
+}
+
+.groupField{ max-width: 140px; }
+.groupField input{ text-align: center; font-weight: 800; }
+
+.actions{
+  display:flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.btn{
+  padding: 10px 14px;
+  border-radius: 12px;
+  border:1px solid var(--border);
+  cursor:pointer;
+  background:#10131a;
+  color:var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn.primary{
+  background: var(--primary);
+  border-color: rgba(79,124,255,.6);
+  color:#0b0c10;
+}
+.btn.danger{
+  background: var(--danger);
+  border-color: rgba(255,79,109,.6);
+  color:#0b0c10;
+}
+.btn.pdf{
+  background: var(--pdf);
+  border-color: rgba(38,194,129,.6);
+  color:#0b0c10;
+}
+
+.msg{
+  margin: 10px 0 0;
+  min-height: 18px;
+  color: var(--danger);
+}
+
+.hintbox{ flex: 0 1 320px; }
+.hint{
+  border:1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  background: #10131a;
+  color: var(--muted);
+  font-size: 13px;
+}
+.hint ul{ margin: 8px 0 0 18px; padding:0; }
+
+/* --------- Preview / “Folha A4” --------- */
+.preview-wrap{ padding: 16px 18px 20px; }
+
+.page{
+  width: 210mm;
+  min-height: 297mm;
+  margin: auto;                 /* <-- importante */
+  background: var(--paper);
+  color: #111;
+  padding: 10mm;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+/* Cabeçalho */
+.headerPrint{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10mm;
+  margin-bottom: 6mm;
+}
+
+.logoBox{
+  width: 28mm;
+  height: 18mm;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow: hidden;
+}
+
+.logoImg{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.titleBox{ flex:1; text-align:center; }
+.mainTitle{
+  font-weight: 900;
+  color: var(--orange);
+  font-size: 18px;
+  letter-spacing: .5px;
+}
+
+/* Painéis */
+.panel{
+  border: 2px solid #111;
+  margin-top: 6mm;
+}
+.panelTitle{
+  text-align:center;
+  font-weight: 900;
+  color: var(--orange);
+  padding: 6px 8px;
+  border-bottom: 2px solid #111;
+  font-size: 14px;
+}
+
+/* --------- Tabela de jogos --------- */
+.gamesTable{
+  width:100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.gamesTable td{
+  border-bottom: 1px solid #111;
+  padding: 7px 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gamesTable tr:last-child td{ border-bottom: none; }
+
+.c-num{ width: 10mm; }
+.c-name{ width: auto; }
+.c-x{ width: 26mm; text-align:center; font-weight: 900; }
+
+.numCell{ text-align:center; font-weight: 900; }
+
+/* alinhamento dos nomes para o espaço do X (igual ao modelo) */
+.gamesTable td:nth-child(2),
+.gamesTable td:nth-child(3){
+  text-align: right;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+.gamesTable td:nth-child(5),
+.gamesTable td:nth-child(6){
+  text-align: left;
+  padding-left: 10px;
+  white-space: nowrap;
+}
+
+/* placar: ____  X  ____ */
+.scoreX{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.scoreLine{
+  flex: 1;
+  height: 0;
+  border-bottom: 2px solid #111;
+  margin-top: 2px;
+}
+.scoreX .x{
+  font-weight: 900;
+  width: 6mm;
+  text-align: center;
+}
+
+/* --------- Resultado --------- */
+.resultTable{
+  width:100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.resultTable td{
+  border-bottom: 1px solid #111;
+  padding: 14px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.resultTable tr:last-child td{ border-bottom: none; }
+
+.r-num{ width: 10mm; text-align:center; font-weight: 900; }
+.r-name{ width: 55mm; }
+.r-line{ width: auto; color:#111; font-weight: 700; }
+
+.pointsLine{
+  letter-spacing: 1px;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* Footer fora do modelo */
+.footerSite{
+  margin: 18px auto 28px;
+  max-width: 1200px;
+  padding: 14px 18px;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.footerSite b{ color: var(--text); }
+
+/* --------- HOME (extras sem quebrar seu padrão) --------- */
+.homeWrap{
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 24px;
+}
+.homeCard{
+  width: min(920px, 100%);
+  border:1px solid var(--border);
+  border-radius: 18px;
+  background:#0e1016;
+  padding: 18px;
+}
+.homeCard h1{ margin: 0 0 6px; font-size: 22px; }
+.homeCard p{ margin: 0 0 14px; color: var(--muted); }
+
+.homeGrid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.homeOption{
+  border:1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  background:#10131a;
+  color: var(--text);
+  text-decoration:none;
+  display:block;
+}
+.homeOption h2{ margin: 8px 0 6px; font-size: 18px; }
+.homeOption p{ margin: 0; color: var(--muted); }
+
+.badge{
+  display:inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background:#141b28;
+  border:1px solid var(--border);
+  font-weight: 800;
+}
+
+.homeFoot{
+  margin-top: 14px;
+  color: var(--muted);
+  text-align:center;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+/* Responsivo (só inputs) */
+@media (max-width: 900px){
+  .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homeGrid{ grid-template-columns: 1fr; }
+}
+
+/* =========================
+   Ajuste Resultado (Super 12)
+   - evita ultrapassar margem
+   ========================= */
+
+/* garante que a célula do resultado pode "encolher" */
+.resultTable{
+  width:100%;
+}
+
+/* deixa a coluna do resultado realmente flexível */
+.r-line{
+  width: auto;
+  overflow: hidden;
+}
+
+/* por padrão (Super 8): mantém em uma linha */
+.pointsLine{
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* quando a página tiver a classe .mode-super12:
+   permite quebrar e diminui um pouco a fonte */
+.mode-super12 .pointsLine{
+  white-space: normal;        /* permite quebra de linha */
+  word-break: break-word;     /* quebra se precisar */
+  line-height: 1.35;
+  font-size: 10px;            /* reduz para caber */
+  letter-spacing: 0.5px;      /* reduz espaçamento */
+}
+
+/* também dá uma “folginha” reduzindo padding na tabela de resultado */
+.mode-super12 .resultTable td{
+  padding: 12px 8px;
+}
+
+
+/* Impressão */
+@media print{
+  body{ background:#fff; }
+  .topbar, .preview-wrap{ padding: 0; }
+  .topbar{ display:none; }
+  .preview-wrap{ padding: 0; }
+  .page{ box-shadow:none; margin:0; }
+  .footerSite{ display:none; } /* não entra no PDF */
+}
